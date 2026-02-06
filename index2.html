@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>انتي عمري</title>
+
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        background: radial-gradient(circle at top, #ff9a9e, #ff3d68);
+        font-family: Arial, sans-serif;
+        overflow: hidden;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    /* شاشة البداية */
+    #startScreen {
+        text-align: center;
+        animation: fadeIn 2s ease;
+    }
+
+    #startScreen h1 {
+        color: white;
+        font-size: 40px;
+        margin-bottom: 30px;
+    }
+
+    .start-btn {
+        padding: 20px 50px;
+        font-size: 26px;
+        border: none;
+        border-radius: 50px;
+        cursor: pointer;
+        background: linear-gradient(45deg, #fff, #ffd1dc);
+        color: #ff3d68;
+        font-weight: bold;
+        box-shadow: 0 0 25px rgba(255,255,255,0.7);
+        animation: pulse 2s infinite;
+    }
+
+    .start-btn:hover {
+        transform: scale(1.1);
+    }
+
+    /* شاشة التهنئة */
+    #mainContent {
+        display: none;
+        position: absolute;
+        text-align: center;
+        color: white;
+    }
+
+    .card {
+        background: rgba(255, 255, 255, 0.18);
+        backdrop-filter: blur(12px);
+        padding: 60px;
+        border-radius: 30px;
+        box-shadow: 0 0 40px rgba(255,255,255,0.4);
+        animation: zoomIn 1.8s ease;
+        z-index: 10;
+    }
+
+    h2 {
+        font-size: 55px;
+        animation: glow 2s infinite alternate;
+    }
+
+    p {
+        font-size: 24px;
+        margin: 10px 0;
+        opacity: 0;
+        animation: fadeUp 1.5s forwards;
+    }
+
+    p:nth-child(2){animation-delay: 1s;}
+    p:nth-child(3){animation-delay: 2s;}
+    p:nth-child(4){animation-delay: 3s;}
+
+    @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+
+    @keyframes pulse {
+        0% { box-shadow: 0 0 20px #fff; }
+        50% { box-shadow: 0 0 40px #ffd1dc; }
+        100% { box-shadow: 0 0 20px #fff; }
+    }
+
+    @keyframes zoomIn {
+        from { transform: scale(0); opacity: 0; }
+        to { transform: scale(1); opacity: 1; }
+    }
+
+    @keyframes glow {
+        from { text-shadow: 0 0 10px #fff; }
+        to { text-shadow: 0 0 35px #ffd1dc; }
+    }
+
+    @keyframes fadeUp {
+        from { transform: translateY(30px); opacity: 0; }
+        to { transform: translateY(0); opacity: 1; }
+    }
+
+    .heart {
+        position: absolute;
+        animation: floatUp linear infinite;
+        color: white;
+    }
+
+    @keyframes floatUp {
+        from { transform: translateY(110vh); opacity: 1; }
+        to { transform: translateY(-10vh); opacity: 0; }
+    }
+</style>
+</head>
+
+<body>
+
+<!-- شاشة البداية -->
+<div id="startScreen">
+    <h1>دوسي هنا يا حبيبتي😍</h1>
+    <button class="start-btn" onclick="start()">دوسي دوسي متخافيش </button>
+</div>
+
+<!-- شاشة التهنئة -->
+<div id="mainContent">
+    <div class="card">
+    <h1>🎉مبروك النجاح يا احلي بنوتة في الدنيا🎉</h1>
+    <p>❤️بحبك اوي يا دلوعتي❤️</p>
+    <p>👑من نجاح لنجاح يا حبيبة عمري و ايامي👑</p>
+    <p>فخور بيكي من قلبي</p>
+    <p>❤️انتي اشطر كتكوته في الدنيا❤️</p>
+    </div>
+</div>
+
+<script>
+    function start() {
+        document.getElementById("startScreen").style.display = "none";
+        document.getElementById("mainContent").style.display = "block";
+        setInterval(createHeart, 300);
+    }
+
+    function createHeart() {
+        const h = document.createElement("div");
+        h.className = "heart";
+        h.innerHTML = "❤️";
+        h.style.left = Math.random() * 100 + "vw";
+        h.style.fontSize = Math.random() * 20 + 20 + "px";
+        h.style.animationDuration = Math.random() * 3 + 4 + "s";
+        document.body.appendChild(h);
+        setTimeout(() => h.remove(), 7000);
+    }
+</script>
+
+</body>
+</html>
